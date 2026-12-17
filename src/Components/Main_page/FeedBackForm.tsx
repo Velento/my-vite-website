@@ -4,6 +4,7 @@ import LeadFormFields from './LeadFormFields';
 import CloseIcon from '../common/CloseIcon';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import './FeedBackForm.css';
+import './LeedForm.css';
 
 type FeedbackFormProps = {
   onClose?: () => void;
