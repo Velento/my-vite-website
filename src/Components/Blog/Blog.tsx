@@ -62,6 +62,19 @@ function BlogArticle({ post }: { post: BlogPost }) {
                 </ul>
               );
             }
+            if (block.type === 'links') {
+              return (
+                <ul key={index}>
+                  {block.items.map((item) => (
+                    <li key={item.href}>
+                      <a href={item.href} target="_blank" rel="noreferrer">
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              );
+            }
             return <p key={index}>{block.text}</p>;
           })}
         </div>
