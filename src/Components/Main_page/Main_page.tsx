@@ -6,6 +6,7 @@ import Pricelist from './Pricelist';
 import Menu from './Menu';
 import FadeInOnScroll from './FadeInOnScroll';
 import FAQ from './FAQ';
+import { BlogHomeSection } from '../Blog/Blog';
 import { scrollToElement } from '../../utils/scroll';
 
 const LeedForm = lazy(() => import('./LeedForm'));
@@ -55,6 +56,9 @@ const MainPage = () => {
       </Suspense>
       <FadeInOnScroll>
         <FAQ />
+      </FadeInOnScroll>
+      <FadeInOnScroll>
+        <BlogHomeSection />
       </FadeInOnScroll>
     </main>
   );
