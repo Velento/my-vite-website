@@ -22,6 +22,16 @@ import pl from './i18n/locales/pl';
 import ua from './i18n/locales/ua';
 import en from './i18n/locales/en';
 import by from './i18n/locales/by';
+import { BLOG_DESCRIPTION, BLOG_TITLE, blogPosts, getBlogPost } from './blog/posts';
+
+export const BLOG_ROUTES = [
+  { path: '/blog/', title: `${BLOG_TITLE} | Legal Line`, description: BLOG_DESCRIPTION },
+  ...blogPosts.map((post) => ({
+    path: `/blog/${post.slug}/`,
+    title: `${post.title} | Legal Line`,
+    description: post.description,
+  })),
+];
 
 const locales = { ru, pl, ua, en, by };
 export type PrerenderLang = keyof typeof locales;
@@ -61,21 +71,29 @@ async function ensureLanguage(lng: PrerenderLang): Promise<void> {
   }
 }
 
-export async function render(lng: PrerenderLang = 'ru'): Promise<RenderResult> {
+export async function render(lng: PrerenderLang = 'ru', pathname = '/'): Promise<RenderResult> {
   await ensureLanguage(lng);
 
   const html = renderToString(
     <StrictMode>
       <I18nextProvider i18n={i18n}>
-        <App />
+        <App pathname={pathname} />
       </I18nextProvider>
     </StrictMode>
   );
 
+  const blogRoute = BLOG_ROUTES.find((route) => route.path === pathname);
+  const slug = pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
+  const post = slug ? getBlogPost(slug) : undefined;
+
   return {
     html,
-    title: i18n.t('seo.title'),
-    description: i18n.t('seo.description'),
+    title: blogRoute ? blogRoute.title : i18n.t('seo.title'),
+    description: post
+      ? post.description
+      : blogRoute
+        ? blogRoute.description
+        : i18n.t('seo.description'),
     faq: Array.from({ length: FAQ_COUNT }, (_, i) => ({
       q: i18n.t(`faq.${i}.q` as TranslationKey),
       a: i18n.t(`faq.${i}.a` as TranslationKey),

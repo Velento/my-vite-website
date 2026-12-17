@@ -7,6 +7,7 @@ const translations = {
   'menu.services': 'Usługi',
   'menu.about': 'O nas',
   'menu.contact': 'Informacje',
+  'menu.blog': 'Blog',
   'menu.feedback': 'Zostaw zapytanie',
   'promo.title': 'Promocje',
   'promo.badge': 'PROMOCJA',

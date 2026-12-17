@@ -7,11 +7,14 @@ import FloatingWhatsApp from './Components/Floating/FloatingWhatsApp';
 import StickyMobileBar from './Components/Floating/StickyMobileBar';
 import ExitIntentPopup from './Components/Floating/ExitIntentPopup';
 import ScrollToTop from './Components/Floating/ScrollToTop';
+import Blog from './Components/Blog/Blog';
 
 const CookieConsent = lazy(() => import('./Components/Main_page/CookieConsent'));
 
-function App() {
+function App({ pathname }: { pathname?: string }) {
   const { t } = useTranslation();
+  const path = pathname ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const isBlog = path === '/blog' || path.startsWith('/blog/');
 
   return (
     <div className="App">
@@ -19,7 +22,7 @@ function App() {
         {t('a11y.skipToContent', 'Skip to main content')}
       </a>
       <Header />
-      <MainPage />
+      {isBlog ? <Blog pathname={path} /> : <MainPage />}
       <Footer />
       {/* Floating layer - mounted at the app root so position:fixed always
           anchors to the viewport, not a transformed/scrolled parent. */}

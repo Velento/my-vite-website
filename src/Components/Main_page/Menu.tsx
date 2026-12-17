@@ -88,6 +88,19 @@ const Icon = {
       <line x1="12" y1="8" x2="12.01" y2="8" />
     </svg>
   ),
+  book: (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  ),
   send: (
     <svg
       viewBox="0 0 24 24"
@@ -104,16 +117,19 @@ const Icon = {
 } satisfies Record<string, ReactElement>;
 
 const MENU_ITEMS = [
-  { href: '#pricelist', key: 'menu.pricelist', icon: Icon.price },
-  { href: '#advantages', key: 'menu.advantages', icon: Icon.star },
-  { href: '#promotions', key: 'menu.promotions', icon: Icon.gift },
-  { href: '#services', key: 'menu.services', icon: Icon.briefcase },
-  { href: '#about', key: 'menu.about', icon: Icon.users },
-  { href: '#footer', key: 'menu.contact', icon: Icon.info },
-  { href: '#leedform', key: 'menu.feedback', icon: Icon.send },
+  { href: '/#pricelist', key: 'menu.pricelist', icon: Icon.price },
+  { href: '/#advantages', key: 'menu.advantages', icon: Icon.star },
+  { href: '/#promotions', key: 'menu.promotions', icon: Icon.gift },
+  { href: '/#services', key: 'menu.services', icon: Icon.briefcase },
+  { href: '/#about', key: 'menu.about', icon: Icon.users },
+  { href: '/#footer', key: 'menu.contact', icon: Icon.info },
+  { href: '/blog/', key: 'menu.blog', icon: Icon.book },
+  { href: '/#leedform', key: 'menu.feedback', icon: Icon.send },
 ] as const;
 
-const SECTION_IDS = MENU_ITEMS.map((item) => item.href.slice(1));
+const SECTION_IDS = MENU_ITEMS.filter((item) => item.href.startsWith('/#')).map((item) =>
+  item.href.slice(2)
+);
 
 /**
  * Scrollspy: returns the id of the section currently under the header so the
@@ -186,7 +202,7 @@ const Menu = ({ vertical = false, onItemClick }: MenuProps) => {
       <nav className="w-full" aria-label="Mobile navigation">
         <ul className="m-0 flex w-full list-none flex-col items-stretch gap-2 p-0">
           {MENU_ITEMS.map(({ href, key, icon }) => {
-            const isActive = href === `#${activeHref}`;
+            const isActive = href === `/#${activeHref}`;
             return (
               <li key={key}>
                 <a
@@ -259,7 +275,7 @@ const Menu = ({ vertical = false, onItemClick }: MenuProps) => {
           ].join(' ')}
         >
           {MENU_ITEMS.map(({ href, key, icon }) => {
-            const isActive = href === `#${activeHref}`;
+            const isActive = href === `/#${activeHref}`;
             return (
               <li key={key}>
                 <a

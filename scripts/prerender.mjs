@@ -101,7 +101,7 @@ async function prerender() {
   });
 
   // 2. Load the rendered + the language list.
-  const { render, PRERENDER_LANGS } = await import(
+  const { render, PRERENDER_LANGS, BLOG_ROUTES } = await import(
     pathToFileURL(resolve(SSR_DIR, 'entry-server.js')).href
   );
 
@@ -141,8 +141,25 @@ async function prerender() {
     );
   }
 
+  // 6. Blog index + one static page per article (Russian).
+  for (const route of BLOG_ROUTES ?? []) {
+    const page = await render('ru', route.path);
+    const dir = resolve(DIST, `.${route.path}`);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      resolve(dir, 'index.html'),
+      buildPage(template, {
+        appHtml: page.html,
+        lang: 'ru',
+        path: route.path,
+        title: route.title,
+        description: route.description,
+      })
+    );
+  }
+
   console.log(
-    `prerender: wrote / + 404 + ${PRERENDER_LANGS.length} language pages (${PRERENDER_LANGS.join(', ')})`
+    `prerender: wrote / + 404 + ${PRERENDER_LANGS.length} language pages (${PRERENDER_LANGS.join(', ')}) + ${(BLOG_ROUTES ?? []).length} blog pages`
   );
 
   // Stamp the sitemap with the build date so search engines see fresh lastmod.

@@ -7,6 +7,7 @@ const translations = {
   'menu.services': 'Паслугі',
   'menu.about': 'Пра нас',
   'menu.contact': 'Інфармацыя',
+  'menu.blog': 'Блог',
   'menu.feedback': 'Пакінуць заяўку',
 
   'promo.title': 'Акцыі',
