@@ -162,3 +162,153 @@
   font-size: 1.05rem;
   line-height: 1.65;
 }
+
+.finance-hero {
+  background: linear-gradient(135deg, #f1f8f1 0%, #ffffff 65%);
+  border-radius: 0 0 32px 32px;
+}
+
+.finance-trust {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.finance-trust p {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid #2e7d32;
+  border-radius: 12px;
+  background: #f7fbf7;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.finance-card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.finance-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(27, 94, 32, 0.12);
+}
+
+.finance-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 2rem;
+  max-width: 1132px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.finance-services li {
+  position: relative;
+  padding: 0.9rem 1rem 0.9rem 2.6rem;
+  border: 1px solid #d7ead7;
+  border-radius: 14px;
+  background: #fff;
+  line-height: 1.55;
+}
+
+.finance-services li::before {
+  content: '✓';
+  position: absolute;
+  left: 1rem;
+  top: 0.85rem;
+  color: #2e7d32;
+  font-weight: 800;
+}
+
+.finance-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.finance-step {
+  padding: 1.6rem;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #1b5e20, #2e7d32);
+  color: #fff;
+}
+
+.finance-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b5e20;
+  font-weight: 800;
+}
+
+.finance-step h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.finance-step p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.finance-faq {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 1132px;
+  margin: 0 auto;
+}
+
+.finance-faq details {
+  padding: 1.1rem 1.4rem;
+  border: 1px solid #d7ead7;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.finance-faq summary {
+  cursor: pointer;
+  color: #1b5e20;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.finance-faq p {
+  margin: 0.9rem 0 0;
+  line-height: 1.65;
+}
+
+@media (max-width: 1024px) {
+  .finance-trust,
+  .finance-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .finance-trust,
+  .finance-steps,
+  .finance-services {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-section {
+    padding: 2.2rem 1.25rem;
+  }
+
+  .finance-hero-actions .finance-button {
+    width: 100%;
+    text-align: center;
+  }
+}
