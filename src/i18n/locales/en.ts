@@ -249,7 +249,7 @@ const translations = {
     services: 'Popular Services',
     address: 'Centrum Biznesu Zieleniak, Gdansk 80-958, Waly Piastowskie 1',
     company: 'Velenta Andrei LEGALLINE, NIP: 6040256588, REGON: 542616796',
-    timework: 'Daily from 9:00 AM to 5:00 PM, closed on Sat-Sun',
+    timework: 'Mon–Fri from 9:00 AM to 5:00 PM, closed on Sat–Sun',
     privacyPolicy: 'Privacy Policy',
     question: 'Ask a question for free',
     serviceLink1: 'Temporary residence card',
