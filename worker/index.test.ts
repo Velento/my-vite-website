@@ -193,6 +193,18 @@ describe('POST / (lead submission)', () => {
     expect(env.INTERACTION_LOG._store.size).toBe(1);
   });
 
+  it('titles Finance leads as LegalLine_Finance and keeps the Legal Line title otherwise', async () => {
+    await worker.fetch(jsonRequest('/', { ...VALID_LEAD, promo: 'Finance: бьюти' }), makeEnv());
+    const financeBody = JSON.parse(String(vi.mocked(fetch).mock.calls[0]![1]!.body));
+    expect(financeBody.text).toContain('Nowa zapyt z LegalLine_Finance');
+
+    vi.mocked(fetch).mockClear();
+    await worker.fetch(jsonRequest('/', VALID_LEAD), makeEnv());
+    const regularBody = JSON.parse(String(vi.mocked(fetch).mock.calls[0]![1]!.body));
+    expect(regularBody.text).toContain('Nowa zapyt z LegalLine</b>');
+    expect(regularBody.text).not.toContain('LegalLine_Finance');
+  });
+
   it('accepts a multipart submission without a file', async () => {
     const fd = new FormData();
     fd.append('name', VALID_LEAD.name);

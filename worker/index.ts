@@ -39,6 +39,7 @@
 import {
   ALLOWED_LEAD_FILE_TYPES,
   escapeHtml,
+  leadMessageTitle,
   MAX_LEAD_FILE_BYTES,
   NAME_REGEX,
   PHONE_REGEX,
@@ -278,7 +279,7 @@ function buildCaption(lead: Lead, eventId: string): string {
   const safePromo = lead.promo ? escapeHtml(lead.promo) : '';
 
   const lines = [
-    '🆕 <b>Nowa zapyt z LegalLine</b>',
+    `🆕 <b>${leadMessageTitle(lead.promo)}</b>`,
     '',
     `👤 <b>Imię:</b> ${safeName}`,
     `📞 <b>Telefon:</b> <a href="tel:${safePhone}">${safePhone}</a>`,

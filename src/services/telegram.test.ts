@@ -72,6 +72,16 @@ describe('direct mode (no proxy)', () => {
     expect(body.text).toContain('&lt;b&gt;Anna&lt;/b&gt;');
   });
 
+  it('titles Finance leads as LegalLine_Finance in direct mode', async () => {
+    vi.stubEnv('VITE_FORM_PROXY_URL', '');
+    vi.mocked(fetch).mockResolvedValue(okResponse());
+
+    await sendLeadToTelegram({ name: 'Anna', phone: '+48123456789', promo: 'Finance: общепит' });
+
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0]![1]!.body as string);
+    expect(body.text).toContain('Nowa zapyt z LegalLine_Finance');
+  });
+
   it('reports FILE_PROXY_MISSING (but still delivers text) when a file needs a proxy', async () => {
     vi.stubEnv('VITE_FORM_PROXY_URL', '');
     vi.mocked(fetch).mockResolvedValue(okResponse());

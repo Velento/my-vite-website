@@ -45,3 +45,14 @@ export const ALLOWED_LEAD_FILE_TYPES: readonly string[] = [
 export function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
+
+/**
+ * Telegram message title for a lead. The Finance page tags its leads in the
+ * promo field ("Finance: <niche>"), so those arrive under their own title;
+ * every other lead keeps the original Legal Line title.
+ */
+export function leadMessageTitle(promo?: string): string {
+  return promo && /^Finance(?::|\s|$)/.test(promo.trim())
+    ? 'Nowa zapyt z LegalLine_Finance'
+    : 'Nowa zapyt z LegalLine';
+}

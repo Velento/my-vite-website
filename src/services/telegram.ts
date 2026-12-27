@@ -13,7 +13,12 @@
  *      multipart and the bot token, both of which we don't want in the client).
  */
 
-import { ALLOWED_LEAD_FILE_TYPES, escapeHtml, MAX_LEAD_FILE_BYTES } from '../shared/leadRules';
+import {
+  ALLOWED_LEAD_FILE_TYPES,
+  escapeHtml,
+  leadMessageTitle,
+  MAX_LEAD_FILE_BYTES,
+} from '../shared/leadRules';
 
 // Re-exported so the attachment limits stay importable from this module (part of
 // the lead payload's public contract); they are defined in the shared module
@@ -48,7 +53,7 @@ function buildMessage({ name, phone, promo }: LeadPayload): string {
   const safePhone = escapeHtml(phone);
   const safePromo = promo ? escapeHtml(promo) : '';
   const lines = [
-    '🆕 <b>Nowa zapyt z LegalLine</b>',
+    `🆕 <b>${leadMessageTitle(promo)}</b>`,
     '',
     `👤 <b>Imię:</b> ${safeName}`,
     `📞 <b>Telefon:</b> <a href="tel:${safePhone}">${safePhone}</a>`,
