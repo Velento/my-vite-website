@@ -122,6 +122,11 @@ const Footer = () => {
               {t('footer.serviceLink2')}
             </a>
           </p>
+          <p>
+            <a href="/finance/" className="footer-contact-link">
+              Legal Line Finance
+            </a>
+          </p>
         </div>
       </div>
       <div className="footer-bottom">

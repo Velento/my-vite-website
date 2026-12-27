@@ -24,6 +24,13 @@ import en from './i18n/locales/en';
 import by from './i18n/locales/by';
 import { BLOG_DESCRIPTION, BLOG_TITLE, blogPosts, getBlogPost } from './blog/posts';
 
+export const FINANCE_ROUTE = {
+  path: '/finance/',
+  title: 'Legal Line Finance - профессиональный учёт в твоей нише',
+  description:
+    'Бухгалтерия предпринимателей разных сфер в Польше: JDG и spółki, налоги, кадры, KSeF. Десять лет опыта учёта, например бьюти-бизнеса и общепита. Первая консультация бесплатная.',
+};
+
 export const BLOG_ROUTES = [
   { path: '/blog/', title: `${BLOG_TITLE} | Legal Line`, description: BLOG_DESCRIPTION },
   ...blogPosts.map((post) => ({
@@ -82,7 +89,10 @@ export async function render(lng: PrerenderLang = 'ru', pathname = '/'): Promise
     </StrictMode>
   );
 
-  const blogRoute = BLOG_ROUTES.find((route) => route.path === pathname);
+  const blogRoute =
+    pathname === FINANCE_ROUTE.path
+      ? FINANCE_ROUTE
+      : BLOG_ROUTES.find((route) => route.path === pathname);
   const slug = pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
   const post = slug ? getBlogPost(slug) : undefined;
 

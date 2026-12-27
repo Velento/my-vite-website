@@ -81,7 +81,7 @@
 
   <url>
     <loc>https://legalline.pl/blog/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -94,10 +94,10 @@
   </url>
 
   <url>
-    <loc>https://legalline.pl/blog/portal-klienta-status-dela/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://legalline.pl/finance/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
 
 </urlset>

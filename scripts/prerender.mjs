@@ -101,7 +101,7 @@ async function prerender() {
   });
 
   // 2. Load the rendered + the language list.
-  const { render, PRERENDER_LANGS, BLOG_ROUTES } = await import(
+  const { render, PRERENDER_LANGS, BLOG_ROUTES, FINANCE_ROUTE } = await import(
     pathToFileURL(resolve(SSR_DIR, 'entry-server.js')).href
   );
 
@@ -141,8 +141,8 @@ async function prerender() {
     );
   }
 
-  // 6. Blog index + one static page per article (Russian).
-  for (const route of BLOG_ROUTES ?? []) {
+  // 6. Blog index + one static page per article + Finance page (Russian).
+  for (const route of [...(BLOG_ROUTES ?? []), ...(FINANCE_ROUTE ? [FINANCE_ROUTE] : [])]) {
     const page = await render('ru', route.path);
     const dir = resolve(DIST, `.${route.path}`);
     mkdirSync(dir, { recursive: true });

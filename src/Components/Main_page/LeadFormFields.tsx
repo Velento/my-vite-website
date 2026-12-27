@@ -64,6 +64,15 @@ type LeadFormFieldsProps = {
   onClose?: () => void;
   /** Optional cancel button (rendered next to submit when set). */
   onCancel?: () => void;
+  /** Lead source tag (e.g. "Finance") sent in the promo field so the team
+   *  sees where the lead came from without a worker change. */
+  leadSource?: string;
+  /** Show a niche select (beauty / catering / other) appended to the source tag. */
+  showNiche?: boolean;
+  /** Hide the promo-code input (the source tag still goes out). */
+  hidePromo?: boolean;
+  /** Hide the file upload field. */
+  hideFile?: boolean;
 };
 
 const DEFAULT_THANK_YOU_DELAY_MS = 3000;
@@ -73,8 +82,13 @@ const LeadFormFields = ({
   thankYouDelayMs = DEFAULT_THANK_YOU_DELAY_MS,
   onClose,
   onCancel,
+  leadSource,
+  showNiche = false,
+  hidePromo = false,
+  hideFile = false,
 }: LeadFormFieldsProps) => {
   const { t } = useTranslation();
+  const [niche, setNiche] = useState('бьюти');
   const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [showThankYou, setShowThankYou] = useState(false);
@@ -174,10 +188,17 @@ const LeadFormFields = ({
 
     setSubmitError('');
     setFallbackUrl(null);
+    const userPromo = values.promo?.trim();
+    const sourceTag = leadSource
+      ? `${leadSource}${showNiche ? `: ${niche}` : ''}${userPromo ? ` / ${userPromo}` : ''}`.slice(
+          0,
+          30
+        )
+      : userPromo;
     const trimmed = {
       name: values.name.trim(),
       phone: values.phone.trim(),
-      promo: values.promo?.trim() || undefined,
+      promo: sourceTag || undefined,
     };
     try {
       await sendLeadToTelegram({
@@ -294,18 +315,36 @@ const LeadFormFields = ({
         )}
       </div>
 
-      <div className="form-group">
-        <label htmlFor={promoId}>{t('feedbackForm.promo')}</label>
-        <input
-          id={promoId}
-          type="text"
-          maxLength={30}
-          autoComplete="off"
-          placeholder={t('feedbackForm.promoPlaceholder', 'PROMO2024')}
-          disabled={isSubmitting}
-          {...register('promo')}
-        />
-      </div>
+      {showNiche && (
+        <div className="form-group">
+          <label htmlFor={`${idPrefix}-niche`}>Сфера твоего бизнеса</label>
+          <select
+            id={`${idPrefix}-niche`}
+            value={niche}
+            onChange={(event) => setNiche(event.target.value)}
+            disabled={isSubmitting}
+          >
+            <option value="бьюти">Бьюти</option>
+            <option value="общепит">Общепит</option>
+            <option value="другая сфера">Другая сфера</option>
+          </select>
+        </div>
+      )}
+
+      {!hidePromo && (
+        <div className="form-group">
+          <label htmlFor={promoId}>{t('feedbackForm.promo')}</label>
+          <input
+            id={promoId}
+            type="text"
+            maxLength={30}
+            autoComplete="off"
+            placeholder={t('feedbackForm.promoPlaceholder', 'PROMO2024')}
+            disabled={isSubmitting}
+            {...register('promo')}
+          />
+        </div>
+      )}
 
       {/* Honeypot - off-screen and hidden from assistive tech. A real visitor
           never sees it; a form-filling bot does. Checked in onSubmit. */}
@@ -318,12 +357,14 @@ const LeadFormFields = ({
         {...register('website')}
       />
 
-      <FileUploadField
-        id={fileId}
-        registration={register('file')}
-        disabled={isSubmitting}
-        errorMessage={errors.file?.message}
-      />
+      {!hideFile && (
+        <FileUploadField
+          id={fileId}
+          registration={register('file')}
+          disabled={isSubmitting}
+          errorMessage={errors.file?.message}
+        />
+      )}
 
       {HCAPTCHA_SITE_KEY && showCaptcha && (
         <div className="form-group">

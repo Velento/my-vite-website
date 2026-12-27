@@ -1,0 +1,164 @@
+.finance {
+  color: #17351f;
+  background: #fff;
+}
+
+.finance-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 3rem;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3.5rem;
+}
+
+.finance-eyebrow {
+  margin: 0 0 0.75rem;
+  color: #2e7d32;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.finance-hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+}
+
+.finance-hero p {
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+
+.finance-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+
+.finance-button {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  background: #2e7d32;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.finance-button:hover {
+  background: #256528;
+}
+
+.finance-phone {
+  color: #1b5e20;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.finance-hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(27, 94, 32, 0.16);
+}
+
+.finance-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.finance-section--soft {
+  max-width: none;
+  background: #f1f8f1;
+}
+
+.finance-section--soft > * {
+  max-width: 1132px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.finance-section h2 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  line-height: 1.15;
+}
+
+.finance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.finance-card {
+  padding: 1.6rem;
+  border: 1px solid #d7ead7;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.finance-card h3 {
+  margin: 0 0 0.75rem;
+  color: #1b5e20;
+  font-size: 1.25rem;
+}
+
+.finance-card p,
+.finance-consultation p {
+  line-height: 1.65;
+}
+
+.finance-consultation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.finance-form-card {
+  padding: 1.6rem;
+  border: 1px solid #d7ead7;
+  border-radius: 18px;
+  background: #f7fbf7;
+}
+
+.finance-form-card select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #b9d8b9;
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+@media (max-width: 860px) {
+  .finance-hero,
+  .finance-consultation {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 2.5rem;
+  }
+
+  .finance-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .finance-hero-image {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+.finance-section-lead {
+  max-width: 760px;
+  margin: -0.75rem 0 1.75rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
