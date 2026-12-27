@@ -246,7 +246,7 @@ const translations = {
     services: 'Popularne usługi',
     address: 'Centrum Biznesu Zieleniak, Gdansk 80-958, Waly Piastowskie 1',
     company: 'Velenta Andrei LEGALLINE, NIP: 6040256588, REGON: 542616796',
-    timework: 'Codziennie od 9:00 do 17:00, sobota-niedziela - nieczynne',
+    timework: 'Pon.–pt. od 9:00 do 17:00, sobota–niedziela – nieczynne',
     privacyPolicy: 'Polityka prywatności',
     question: 'Zadaj pytanie za darmo',
     serviceLink1: 'Karta czasowego pobytu',
